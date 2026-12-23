@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080d1c"><title>ZOOMDLE — Image Guessing Game</title>
+<style>
+:root{--bg:#080d1c;--panel:#121c34;--cyan:#42e8ff;--pink:#ff55c8;--gold:#ffe27a;--green:#54e6a3;--red:#ff6687;--muted:#a8b4d0}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 12% 0,#1c315b 0,transparent 36%),radial-gradient(circle at 90% 18%,#411747 0,transparent 32%),var(--bg);color:#f6f8ff;font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+button,select{font:inherit}.wrap{max-width:900px;margin:auto;padding:16px 15px 35px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.brand{font-size:21px;font-weight:1000;letter-spacing:2px}.brand span{color:var(--cyan)}.pill{font-size:10px;letter-spacing:1.5px;border:1px solid #42e8ff55;color:var(--cyan);border-radius:99px;padding:7px 10px}.panel{background:linear-gradient(145deg,#192746ed,#15182ded);border:1px solid #ffffff20;border-radius:23px;padding:clamp(17px,4vw,28px);box-shadow:0 18px 55px #0005}.hide{display:none!important}.eyebrow{color:var(--cyan);font-size:10px;letter-spacing:2.3px;font-weight:950}.hero h1{font-size:clamp(39px,8vw,67px);line-height:.98;letter-spacing:-2px;margin:12px 0}.grad{background:linear-gradient(90deg,var(--cyan),#b6a0ff,var(--pink));background-clip:text;color:transparent}.sub{color:#c5cee2;line-height:1.55;font-size:14px;max-width:620px}.section{margin-top:22px}.section h2{font-size:16px;margin:0 0 10px}.targets{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.target{background:#ffffff0b;border:1px solid #ffffff28;border-radius:15px;color:white;padding:15px 8px;text-align:center;cursor:pointer}.target strong{display:block;font-size:25px;color:var(--cyan)}.target small{color:var(--muted)}.target.active{border-color:var(--cyan);background:#42e8ff18;box-shadow:0 0 0 1px #42e8ff30}.btn{border:0;border-radius:13px;padding:12px 18px;font-weight:900;cursor:pointer;background:linear-gradient(90deg,var(--cyan),#aaa0ff);color:#07101d}.btn.alt{background:#ffffff12;color:white;border:1px solid #ffffff25}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.rulegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:16px}.rule{background:#ffffff08;border:1px solid #ffffff14;border-radius:12px;padding:11px}.rule b{display:block;font-size:17px}.rule small{color:var(--muted)}.gamehead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.scorebox{text-align:right}.scorebox b{font-size:27px;color:var(--gold)}.scorebox small{display:block;color:var(--muted);font-size:10px}.progress{height:7px;background:#ffffff18;border-radius:99px;overflow:hidden;margin:13px 0}.progress i{height:100%;display:block;background:linear-gradient(90deg,var(--cyan),var(--pink));width:0;transition:width .25s}.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.timer{height:8px;border-radius:99px;background:#ffffff1c;overflow:hidden;margin:10px 0 13px}.timer i{height:100%;display:block;width:100%;background:linear-gradient(90deg,var(--green),var(--gold),var(--pink));transform-origin:left}.imageframe{position:relative;overflow:hidden;border-radius:17px;aspect-ratio:16/9;background:#070b17;border:1px solid #ffffff2a;margin:12px 0}.imageframe img{width:100%;height:100%;object-fit:cover;transform:scale(2.9);transition:transform 1.15s cubic-bezier(.18,.72,.2,1),filter .5s;filter:saturate(1.15)}.imageframe.reveal img{transform:scale(1);filter:none}.imageframe:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#03071466,transparent 50%)}.imagelabel{position:absolute;z-index:1;top:11px;left:11px;background:#050914cc;border:1px solid #ffffff30;border-radius:8px;padding:6px 9px;font-size:10px;font-weight:900;letter-spacing:1.2px}.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.option{background:#ffffff0c;border:1px solid #ffffff25;color:white;text-align:left;padding:13px 12px;border-radius:12px;cursor:pointer;min-height:48px;font-weight:700}.option:disabled{cursor:default;opacity:.85}.option.correct{border-color:var(--green);background:#54e6a320}.option.wrong{border-color:var(--red);background:#ff668720}.feedback{min-height:48px;margin-top:12px;padding:12px;border-radius:12px;background:#ffffff09;color:#dce5fa;font-size:13px;line-height:1.5}.feedback.good{border:1px solid #54e6a355}.feedback.bad{border:1px solid #ff668755}.foot{text-align:center;color:#7583a5;font-size:11px;margin-top:18px}.summary{text-align:center;padding:12px 0}.bigscore{font-size:clamp(48px,12vw,78px);font-weight:1000;color:var(--gold);line-height:1.1}.summary h2{font-size:clamp(28px,6vw,44px);margin:8px 0}.smallnote{color:var(--muted);font-size:11px;line-height:1.5;margin-top:12px}
+@media(max-width:520px){.wrap{padding:12px}.options{grid-template-columns:1fr 1fr}.target{padding:12px 5px}.imageframe{aspect-ratio:4/3}.panel{border-radius:18px}}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div class="brand">✦ <span>ZOOM</span>DLE</div><div class="pill">SINGLE PLAYER</div></header>
+<section id="setup" class="panel hero">
+ <div class="eyebrow">THE IMAGE GUESSING CHALLENGE</div><h1>SEE LESS.<br><span class="grad">GUESS MORE.</span></h1>
+ <p class="sub">A mystery image appears zoomed in. Study the details, choose one of five answers before time runs out, and reveal the full picture.</p>
+ <div class="section"><h2>Choose your target score</h2><div class="targets">
+  <button class="target active" data-target="20"><strong>20</strong><small>POINT GAME</small></button>
+  <button class="target" data-target="50"><strong>50</strong><small>POINT GAME</small></button>
+  <button class="target" data-target="100"><strong>100</strong><small>POINT GAME</small></button>
+ </div></div>
+ <div class="rulegrid"><div class="rule"><b style="color:var(--green)">+5 points</b><small>Correct answer</small></div><div class="rule"><b style="color:var(--red)">−3 points</b><small>Wrong answer</small></div><div class="rule"><b>10 seconds</b><small>For each question</small></div><div class="rule"><b>5 options</b><small>One correct answer</small></div></div>
+ <div class="row" style="margin-top:19px"><button class="btn" id="startBtn">START GAME →</button></div>
+ <p class="smallnote">Images are loaded from a small curated set of remote photo URLs. An internet connection is needed. You can add your own image questions in the IMAGE_QUESTIONS list inside this HTML file.</p>
+</section>
+
+<section id="game" class="panel hide">
+ <div class="gamehead"><div><div class="eyebrow">IMAGE MYSTERY</div><b id="roundLabel">QUESTION 1</b></div><div class="scorebox"><b id="score">0</b><small>YOUR SCORE</small></div></div>
+ <div class="progress"><i id="progress"></i></div>
+ <div class="meta"><span id="targetLabel">TARGET: 20</span><span id="timerText">10.0s</span></div>
+ <div class="timer"><i id="timerFill"></i></div>
+ <div class="imageframe" id="imageFrame"><img id="mysteryImage" alt="Zoomed mystery picture"><div class="imagelabel">ZOOMED IMAGE</div></div>
+ <div class="eyebrow" style="margin:8px 0 10px">WHAT ARE YOU LOOKING AT?</div>
+ <div class="options" id="options"></div>
+ <div class="feedback" id="feedback">Choose the correct answer before the timer reaches zero.</div>
+ <div class="row" style="margin-top:13px;justify-content:space-between"><span class="smallnote">Correct +5 · Wrong −3 · Timeout 0</span><button class="btn alt hide" id="nextBtn">NEXT IMAGE →</button></div>
+</section>
+
+<section id="end" class="panel hide"><div class="summary"><div class="eyebrow">CHALLENGE COMPLETE</div><h2 class="grad" id="endTitle">NICE PLAY!</h2><div class="bigscore" id="finalScore">20</div><div style="color:var(--muted)">FINAL POINTS</div><p class="sub" id="endMessage" style="margin:14px auto">You completed your target challenge.</p><div class="row" style="justify-content:center"><button class="btn" id="againBtn">PLAY AGAIN</button><button class="btn alt" id="homeBtn">CHANGE TARGET</button></div></div></section>
+<div class="foot">ZOOMDLE · ONE PLAYER · ENDLESS CURIOSITY</div></main>
+<script>
+/* Add more image questions here. Each item needs an image URL, the exact answer, and exactly five options. */
+const IMAGE_QUESTIONS=[
+ {image:"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1200&auto=format&fit=crop",answer:"Mountain lake",options:["Mountain lake","Desert road","Snowy forest","Ocean wave","City skyline"]},
+ {image:"https://images.unsplash.com/photo-1472396961693-142e6e269027?w=1200&auto=format&fit=crop",answer:"Deer",options:["Horse","Deer","Dog","Goat","Fox"]},
+ {image:"https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=1200&auto=format&fit=crop",answer:"Ocean",options:["Clouds","Iceberg","Ocean","Blue fabric","Mountain"]},
+ {image:"https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1200&auto=format&fit=crop",answer:"Night sky",options:["Night sky","City lights","Underwater","Galaxy","Dark forest"]},
+ {image:"https://images.unsplash.com/photo-1517849845537-4d257902454a?w=1200&auto=format&fit=crop",answer:"Dog",options:["Wolf","Cat","Dog","Bear","Panda"]},
+ {image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1200&auto=format&fit=crop",answer:"Landscape",options:["Green landscape","Beach","Desert","Snow field","Garden"]},
+ {image:"https://images.unsplash.com/photo-1490730141103-6cac27aaab94?w=1200&auto=format&fit=crop",answer:"Sunrise",options:["Sunset","Sunrise","Moonrise","Fire","Street light"]},
+ {image:"https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1200&auto=format&fit=crop",answer:"Lake and mountains",options:["Lake and mountains","Waterfall","Forest path","Ocean cliff","City park"]}
+];
+const $=id=>document.getElementById(id);
+let target=20,score=0,questionNo=0,deck=[],current=null,remaining=10,timer=null,answered=false;
+document.querySelectorAll(".target").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".target").forEach(b=>b.classList.remove("active"));btn.classList.add("active");target=Number(btn.dataset.target)}));
+function shuffle(arr){let a=[...arr];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function show(id){["setup","game","end"].forEach(x=>$(x).classList.toggle("hide",x!==id))}
+function startGame(){score=0;questionNo=0;deck=shuffle(IMAGE_QUESTIONS);show("game");nextQuestion()}
+function nextQuestion(){clearInterval(timer);if(score>=target){finish();return}if(!deck.length)deck=shuffle(IMAGE_QUESTIONS);current=deck.pop();questionNo++;answered=false;remaining=10;$("roundLabel").textContent="QUESTION "+questionNo;$("score").textContent=score;$("targetLabel").textContent="TARGET: "+target;$("progress").style.width=Math.min(100,Math.max(0,score/target*100))+"%";$("timerText").textContent="10.0s";$("timerFill").style.transform="scaleX(1)";$("imageFrame").classList.remove("reveal");$("mysteryImage").src=current.image;$("feedback").className="feedback";$("feedback").textContent="Choose the correct answer before the timer reaches zero.";$("nextBtn").classList.add("hide");$("options").innerHTML="";
+ shuffle(current.options).forEach((option,index)=>{let b=document.createElement("button");b.className="option";b.textContent=String.fromCharCode(65+index)+". "+option;b.addEventListener("click",()=>choose(option));$("options").appendChild(b)});
+ timer=setInterval(()=>{if(answered)return;remaining=Math.max(0,remaining-.1);$("timerText").textContent=remaining.toFixed(1)+"s";$("timerFill").style.transform="scaleX("+remaining/10+")";if(remaining<=0)timeout()},100);
+}
+function lockOptions(){[...$("options").children].forEach(b=>b.disabled=true)}
+function reveal(correctChoice,chosen){$("imageFrame").classList.add("reveal");[...$("options").children].forEach(b=>{let value=b.textContent.slice(3);if(value===correctChoice)b.classList.add("correct");else if(chosen&&value===chosen)b.classList.add("wrong")})}
+function choose(choice){if(answered)return;answered=true;clearInterval(timer);let correct=choice===current.answer;score+=correct?5:-3;$("score").textContent=score;lockOptions();reveal(current.answer,choice);$("feedback").className="feedback "+(correct?"good":"bad");$("feedback").innerHTML=correct?"<b style='color:var(--green)'>Correct! +5 points.</b> The full image is revealed.":"<b style='color:var(--red)'>Not quite. −3 points.</b> Correct answer: <b>"+current.answer+"</b>.";$("nextBtn").classList.remove("hide");$("nextBtn").textContent=score>=target?"SEE RESULTS →":"NEXT IMAGE →"}
+function timeout(){if(answered)return;answered=true;clearInterval(timer);lockOptions();reveal(current.answer,null);$("feedback").className="feedback bad";$("feedback").innerHTML="⏱️ <b>Time's up!</b> No points this round. Correct answer: <b>"+current.answer+"</b>.";$("nextBtn").classList.remove("hide");$("nextBtn").textContent=score>=target?"SEE RESULTS →":"NEXT IMAGE →"}
+function finish(){clearInterval(timer);show("end");$("finalScore").textContent=score;$("endTitle").textContent=score>=target?"TARGET REACHED!":"GAME OVER";$("endMessage").textContent="Your target was "+target+" points. You finished with "+score+" points across "+questionNo+" questions."}
+$("startBtn").onclick=startGame;$("nextBtn").onclick=()=>{if(score>=target)finish();else nextQuestion()};$("againBtn").onclick=startGame;$("homeBtn").onclick=()=>{clearInterval(timer);show("setup")};
+</script></body></html>
